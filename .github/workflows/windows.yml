@@ -1,0 +1,26 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Windows x64 executable
+        shell: pwsh
+        run: ./source/Build.ps1
+      - name: Run geometry and native region checks
+        shell: pwsh
+        run: ./tests/Run-GeometryTests.ps1
+      - name: Check the compiled executable without registering hotkeys
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Resolve-Path ./ChatGPTZen.exe) -ArgumentList '--math-test' -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Geometry smoke test returned $($p.ExitCode)" }

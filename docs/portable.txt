@@ -1,0 +1,17 @@
+ChatGPT Zen for Windows
+https://github.com/JoJoJoinme/chatgpt-zen-windows
+
+解压整个目录，双击 ChatGPTZen.exe，然后回到 ChatGPT 主窗口。
+Ctrl + Alt + Z 进入或退出专注模式。Ctrl + Alt + Esc 紧急恢复。
+Restore.cmd 可单独恢复。Quit.cmd 会还原窗口、退出程序并释放热键。
+默认模式保留原生正文与输入框的位置，隐藏栏的空间显示为页面背景色。
+程序没有数字签名，无需管理员权限，不设置开机启动。
+
+Extract the folder, run ChatGPTZen.exe, and return to your ChatGPT conversation.
+Ctrl + Alt + Z toggles Zen. Ctrl + Alt + Esc performs an emergency restore.
+Run Restore.cmd to restore directly, or Quit.cmd to restore and exit both processes.
+The default mode preserves the native viewport. Hidden bars leave a blank margin.
+The executable is unsigned and runs as a normal user. No automatic startup is added.
+
+MIT license. The full license is in LICENSE.
+Independent community utility, unaffiliated with OpenAI.

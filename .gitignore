@@ -1,0 +1,10 @@
+/ChatGPTZen.exe
+/dist/
+/bin/
+/obj/
+/evidence/
+*.pdb
+*.log
+*.zip
+window-*.xml
+.vs/
